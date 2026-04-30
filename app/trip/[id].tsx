@@ -1,7 +1,7 @@
-import { View, Text, Image, StyleSheet, TouchableOpacity, Alert } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
 import { trips } from "@/src/data/trips";
 import { addBooking } from "@/src/storage/bookings";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { Alert, Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function TripDetails() {
   const { id } = useLocalSearchParams();

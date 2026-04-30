@@ -15,3 +15,16 @@ export const addBooking = async (booking: Booking) => {
   const updated = [...current, booking];
   await AsyncStorage.setItem(KEY, JSON.stringify(updated));
 };
+
+// حذف حجز
+export const deleteBooking = async (bookingId: string): Promise<Booking[]> => {
+  try {
+    const current = await getBookings();
+    const next = current.filter((b) => b.id !== bookingId);
+    await AsyncStorage.setItem(KEY, JSON.stringify(next));
+    return next;
+  } catch (error) {
+    console.log("❌ deleteBooking error:", error);
+    throw error;
+  }
+};
